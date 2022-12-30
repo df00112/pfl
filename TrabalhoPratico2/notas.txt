@@ -1,0 +1,49 @@
+https://www.iggamecenter.com/en/rules/freedom
+
+tabuleiro 10*10 (customizavel para jogos mais rapidos ou longos, minimo 4*4 e um maximo 15*15)
+
+pontuacao - numero de pecas formadas em linhas de 4 pecas
+
+regras:
+- comeca se por um jogador colocar a peca em qualquer casa
+- na troca de turno, o outro jogador so pode jogar nas 8 casas adjacentes da ultima peca jogada
+- se nao houver nenhum espaco, o jogador tem direito de colocar a peca onde ele quiser.
+
+O jogo acaba quando nao houver nenhum espaco no tabuleiro
+
+Ganha aquele jogador que tiver maior numero de pecas que formam linhas de 4 pecas.
+
+-----------------------
+play
+---
+menu inicial com opcoes jogar/regras/sair
+opcao jogar redirige ao outro menu com opcoes H/H H/PC PC/PC
+opcao 2 players inicia o jogo
+opcao regras mostra as regras
+opcao sair termina a execucao
+-----------------------
+estrutura de dados
+lista col(lista row)
+
+
+
+-----------------------
+Representação interna do estado do jogo
+---
+Visualização   do   estado   de   jogo
+display_game(+GameState)
+---
+Execução de Jogadas
+move(+GameState, +Move, -NewGameState)
+---
+Lista de Jogadas Válidas
+valid_moves(+GameState, +Player, -ListOfMoves)
+---
+Final do Jogo
+game_over(+GameState, -Winner)
+---
+Avaliação do Tabuleiro
+value(+GameState, +Player, -Value)
+---
+Jogada do Computador
+choose_move(+GameState, +Player, +Level, -Move)

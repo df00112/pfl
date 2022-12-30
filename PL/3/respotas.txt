@@ -1,0 +1,24 @@
+1. Funcionamento do Cut
+
+s(1).
+s(2):- !.
+s(3).
+
+chegando ao cut '!' o resto não serão executados
+
+
+a) s(X).
+
+pergunta se X é igual a 1 ? se continuar
+pergunta se X é igual a 2 ? se continuar
+para
+
+b) s(X), s(Y)
+
+pergunta acerca de todas as combinações de 1 e 2
+X - 1 Y - 1
+X - 1 Y - 2
+X - 2 Y - 1
+X - 2 Y - 2
+
+c) s(X), !, s(Y)

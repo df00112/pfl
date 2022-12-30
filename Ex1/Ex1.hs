@@ -1,0 +1,10 @@
+-- 1.8
+-- a) 
+-- b) trocar :: a -> b -> (a,b)
+-- c) par :: a -> b -> (a,b)
+-- d) dobro :: Num -> Num
+-- e) metade :: Fractional -> Fractional
+-- f) 
+-- g)
+-- h) palindromo :: a -> a -> a -> Bool
+-- i) twice f x :: (a -> a) -> a -> a
