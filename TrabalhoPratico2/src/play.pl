@@ -1,5 +1,6 @@
 :- use_module(library(lists)).
 :- use_module(library(random)).
+:- use_module(library(system)).
 
 :- consult('utils.pl').
 
@@ -21,10 +22,12 @@ test:-
     view_board((B,2,[])), %ask for input
     get_cell(B, 0, 0, Cell),
     write(Cell), nl,
-    change_cell(B, 0, 0, 'w', NewB), % A10 should be (0,0) and A1 should be (9,0)
+    change_cell(B, 0, 0, 'w', NewB),
     view_board((NewB,2,[])),
-    move((NewB,2,[]),[0,1,'b'], NewGameState),
-    view_board(NewGameState).
+    change_cell(NewB, 0, 1, 'b', NewGameState),
+    get_cell(NewGameState, 0, 1, Cell2),
+    write(Cell2), nl,
+    view_board((NewGameState,2,[])).
     %then next turn
 
 test_valid_moves:-

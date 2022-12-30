@@ -4,7 +4,7 @@ view_invalid_move:-
     menu_empty_line,
     menu_filled_line,
     menu_empty_line,
-    menu_centered_line('Invalid move! Try again!'),
+    menu_text('Invalid move! Try again!'),
     menu_empty_line,
     menu_filled_line,
     menu_empty_line.
@@ -40,6 +40,15 @@ view_valid_moves([(Letter,Number)|Xs]):-
     length(Xs, Length),
     Index is Length + 1,
     format('~d. ~p~d~t~75|~n', [Index, Letter, Number]).
+
+
+view_winner(Player):-
+    clear,
+    menu_filled_line,
+    menu_empty_line,
+    show_winner(Player),
+    menu_empty_line,
+    menu_filled_line.
 
 
 test_translation:-

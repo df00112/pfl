@@ -30,3 +30,6 @@ turn_p2_header:-
     menu_text('Player 2\'s Turn'),
     menu_empty_line, 
     menu_filled_line.
+
+show_winner(Player):-
+    format('*~tPlayer ~p won!~t*~75|~n', [Player]).

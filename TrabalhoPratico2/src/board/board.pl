@@ -18,9 +18,9 @@ get_cell(Board, Line, Column, Cell):-
     nth0(Column, LineList, Cell).
 
 change_cell(Board, X, Y, NewCell, NewBoard):-
-    nth0(Y, Board, Row),
-    replace(NewCell, X, Row, NewRow),
-    replace(NewRow, Y, Board, NewBoard).
+    nth0(X, Board, Row),
+    replace(NewCell, Y, Row, NewRow),
+    replace(NewRow, X, Board, NewBoard).
 
 
 allEmptyCells(Board, EmptyCells):-
