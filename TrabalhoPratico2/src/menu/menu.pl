@@ -1,46 +1,86 @@
-% initial menu
+    /*
+    * main_menu\0
+    * Brief: main menu do jogo
+    */
 main_menu:-
-    clear,
+    clear, nl,
     view_main_menu,
     read_until_between(0,2,Option),
     main_menu_option(Option).
 
-% size
+    /*
+    * main_menu_option\1
+    * main_menu_option(1)
+    * Brief: Opção 1 escolhida no menu principal, vai para a secção de escolha do tamanho do tabuleiro
+    */
 main_menu_option(1):-
     size_menu.
-% rules
+
+    /*
+    * main_menu_option\1
+    * main_menu_option(2)
+    * Brief: Opção 2 escolhida no menu principal, vai para a secção de regras do jogo
+    */
 main_menu_option(2):-
     view_rules,
     read_until_match(0,Option),
     rules_option(Option).
-% exit
+
+    /*
+    * main_menu_option\1	
+    * main_menu_option(0)
+    * Brief: Opção 0 escolhida no menu principal, sai do jogo
+    */
 main_menu_option(0):-
     view_exit.
 
 %----------------------------------------------
-% menu in case of option 2 was selected in mainMenu
+    /*
+    * rules_option\1
+    * rules_option(0)
+    * Brief: Opção 0 escolhida na secção de regras, volta para o menu principal
+    */
 rules_option(0):- main_menu.
 
 %----------------------------------------------
-% menu that asks for the size of the board before starting the game
+
+    /*
+    * size_menu\0
+    * Brief: menu onde será escolhido o tamanho do tabuleiro
+    */
 size_menu:- 
-    clear,
+    clear, nl,
     view_size_menu,
+    write('Please enter the size of the board (4-12)'), nl,
     write('Number of rows: '), nl,
-    read_until_inside_list([4,5,6,7,8,9,10,11,12],Rows), nl,
+    read_until_between(4,12,Rows), nl,
     write('Number of columns: '), nl,
-    read_until_inside_list([4,5,6,7,8,9,10,11,12],Cols), nl,
+    read_until_between(4,12,Cols), nl,
     play_menu(Rows, Cols).
 
 %----------------------------------------------
-% menu that asks for the mode of the game before starting the game
+    /*
+    * play_menu\2
+    * play_menu(Rows, Cols)
+    * Brief: menu onde será escolhido o modo de jogo
+    * Input: Rows - número de linhas do tabuleiro
+    *        Cols - número de colunas do tabuleiro
+    */
 play_menu(Rows, Cols):-
-    clear,
+    clear, nl,
     view_play_menu,
     read_until_between(0,3,Option),
     play_menu_option(Rows, Cols, Option).
 
-% back
+    /* 
+    * play_menu_option\3
+    * play_menu_option(Rows, Cols, Option)
+    * Brief: Opção 0 escolhida no menu de modo de jogo, volta para o menu de escolha do tamanho do tabuleiro
+    * Input: Rows - número de linhas do tabuleiro
+    *        Cols - número de colunas do tabuleiro
+    *        Option - opção escolhida no menu de modo de jogo
+    */
+% Back to main menu
 play_menu_option(_, _, 0):- 
     main_menu.
 % H vs H
@@ -54,35 +94,32 @@ play_menu_option(Rows, Cols, 3):-
     difficulty_menu3(Rows, Cols, 3).
 
 %----------------------------------------------
-% menu in case of options 2 or 3 was selected in play_menu
-% if mode is 2, then ask for difficulty of PC1
-% if mode is 3, then ask for difficulty of PC1 and PC2
+    /*
+    * difficulty_menu2\3
+    * difficulty_menu2(Rows, Cols, 2)
+    * Brief: menu onde será escolhido a dificuldade do PC
+    * Input: Rows - número de linhas do tabuleiro
+    *        Cols - número de colunas do tabuleiro
+    *        2 - opção escolhida no menu de modo de jogo
+    */
 difficulty_menu2(Rows, Cols, 2):-
     view_difficulty_menu,
-    read_until_between(0,2,Difficulty1),
-    difficulty_menu_option2(Rows, Cols, Difficulty1).
+    read_until_between(1,2,Difficulty1),
+    initiate_game(Rows, Cols, 0, Difficulty1).
 
-difficulty_menu_option2(_, _, 0):- main_menu.
-
-difficulty_menu_option2(Rows, Cols, Difficulty1):- 
-    print('Diff1: '), print(Difficulty1), nl,
-    initiate_game(Rows, Cols, 0, 1).
-
+%----------------------------------------------
+    /*
+    * difficulty_menu3\3
+    * difficulty_menu3(Rows, Cols, 3)
+    * Brief: menu onde será escolhido a dificuldade dos 2 PCs
+    * Input: Rows - número de linhas do tabuleiro
+    *        Cols - número de colunas do tabuleiro
+    *        3 - opção escolhida no menu de modo de jogo
+    */
 difficulty_menu3(Rows, Cols, 3):-
     view_difficulty_menu,
     write('PC1\' difficulty: '), nl,
-    read_until_between(0,2,Difficulty1),
+    read_until_between(1,2,Difficulty1),
     write('PC2\' difficulty: '), nl,
-    read_until_between(0,2,Difficulty2),
-    difficulty_menu_option3(Rows, Cols, Difficulty1, Difficulty2).
-
-% Back
-difficulty_menu_option3(_, _, 0, _):- main_menu.
-% Back
-difficulty_menu_option3(_, _, _, 0):- main_menu.
-
-difficulty_menu_option3(Rows, Cols, 3, Difficulty1, Difficulty2):- 
-    print('Diff1: '), print(Difficulty1), nl,
-    print('Diff2: '), print(Difficulty2), nl,
+    read_until_between(1,2,Difficulty2),
     initiate_game(Rows, Cols, Difficulty1, Difficulty2).
-

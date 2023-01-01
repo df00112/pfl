@@ -38,3 +38,20 @@ printBoard:-
     write('1 . . . . . . . . . .'), nl,
     write('  A B C D E F G H I J'), nl.
 
+
+view_valid_moves([(Number,Letter)|Xs], Length):-
+    view_valid_moves(Xs),
+    length(Xs, Length),
+    Index is Length + 1,
+    num_to_letter(Letter, ShownLetter),
+    format('~d. ~p~d~t~75|~n', [Index, ShownLetter, Number]).
+
+
+view_invalid_move:-
+    menu_empty_line,
+    menu_filled_line,
+    menu_empty_line,
+    menu_text('Invalid move! Try again!'),
+    menu_empty_line,
+    menu_filled_line,
+    menu_empty_line.

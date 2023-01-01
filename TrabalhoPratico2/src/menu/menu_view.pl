@@ -1,3 +1,7 @@
+    /*
+    * view_size_menu\0
+    * Brief: mostra o menu de escolha do tamanho do tabuleiro
+    */
 view_main_menu:-
     menu_header,
     menu_empty_line, 
@@ -9,7 +13,11 @@ view_main_menu:-
     menu_option('0.','Exit'),
     menu_empty_line, 
     menu_filled_line.
-    
+
+    /*
+    * view_rules\0
+    * Brief: mostra o menu de regras do jogo
+    */
 view_rules:-
     menu_filled_line, 
     menu_empty_line, 
@@ -49,11 +57,15 @@ view_rules:-
     menu_text('(and leave the last cell empty)'),
     menu_text('if placing his stone reduces his score.'),
     menu_empty_line,
-    menu_text('(Please type the number of one of the options below)'),
+    menu_text('(Please type 0 to go back to the main menu)'),
     menu_option('0.', 'Back to Main Menu'),
     menu_empty_line,
     menu_filled_line.
 
+    /*
+    * view_play_menu\0
+    * Brief: mostra o menu de escolha do modo de jogo
+    */
 view_play_menu:-
     menu_header,
     menu_empty_line, 
@@ -67,6 +79,10 @@ view_play_menu:-
     menu_empty_line, 
     menu_filled_line.
 
+    /*
+    * view_difficulty_menu\0
+    * Brief: mostra o menu de escolha da dificuldade do computador
+    */
 view_difficulty_menu:-
     menu_header, 
     menu_empty_line, 
@@ -75,10 +91,13 @@ view_difficulty_menu:-
     menu_empty_line,
     menu_option('1.', 'Easy'),
     menu_option('2.', 'Greedy'),
-    menu_option('0.', 'Back to Main Menu'),
     menu_empty_line, 
     menu_filled_line.
 
+    /*
+    * view_exit\0
+    * Brief: mostra a mensagem de saida do jogo
+    */
 view_exit:-
     menu_filled_line, 
     menu_empty_line, 
@@ -86,6 +105,10 @@ view_exit:-
     menu_empty_line, 
     menu_filled_line.
 
+    /*
+    * view_size_menu\0
+    * Brief: mostra o menu de escolha do tamanho do tabuleiro
+    */
 view_size_menu:-
     menu_header,
     menu_empty_line, 
