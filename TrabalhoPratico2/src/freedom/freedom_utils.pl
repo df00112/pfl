@@ -48,14 +48,15 @@ view_valid_moves([(Number,Letter)|Xs], NoRows, Index):-
     * Brief: Mostra o vencedor
     * Input: Player - carater do jogador vencedor
     */
-view_winner(0):-
+view_winner(3):-
     % its a draw, no winner
     clear, nl,
     menu_filled_line,
     menu_empty_line,
-    menu_text_line('It\'s a draw! No winner!'),
+    menu_text('It\'s a draw! No winner!'),
     menu_empty_line,
     menu_filled_line.
+
 view_winner(Player):-
     clear, nl,
     menu_filled_line,

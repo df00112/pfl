@@ -77,8 +77,29 @@ game_over((Board, _, _), Winner):-
     value((Board, _, _), 'w', P1Value),
     value((Board, _, _), 'b', P2Value),
 
-    % if p1Value > p2Value, winner is 1, else winner is 2
-    (P1Value > P2Value -> Winner = 1; Winner = 2).
+    % compare the scores and return the final state
+    % 1 - P1 wins
+    % 2 - P2 wins
+    % 3 - draw
+    compare_score(P1Value, P2Value, Winner).
+
+
+    /*
+    * compare_score\3
+    * compare_score(+P1Value, +P2Value, -Winner)
+    * Brief: Compara os valores dos jogadores e retorna o estado do jogo final
+    * Input: P1Value - valor do jogador 1
+    *        P2Value - valor do jogador 2
+    *        Winner - estado do jogo final
+    */
+compare_score(P1Value, P2Value, 1):-
+    P1Value > P2Value, !.
+
+compare_score(P1Value, P2Value, 2):-
+    P1Value < P2Value, !.
+
+compare_score(P1Value, P2Value, 3):-
+    P1Value =:= P2Value, !.
 
 test_game_over:-
     value(([['w','w','w','w'],['-','-','-','-'],['-','-','-','-'],['-','-','-','-']],1,[1,1,'w']), 'w', P1Value),
