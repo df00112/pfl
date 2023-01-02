@@ -129,5 +129,7 @@ Contudo, acreditamos que nos esforçamos bastante e que, com mais tempo, consegu
 ## Bibliografia
 
 Manual de Prolog - https://www.swi-prolog.org/
+
 Página do jogo - https://www.iggamecenter.com/en/rules/freedom
+
 Algoritmo minimax - https://www.youtube.com/watch?v=zp3VMe0Jpf8&t=229s&ab_channel=JohnLevine
