@@ -55,11 +55,11 @@ A última jogada feita é representada por uma lista de 2 elementos, onde o prim
 Exemplos de estado:
 
 Inicial:
-(imagem)
+![inicial](imgs/inicial.PNG)
 Intermédio:
-(imagem)
+![intermedio](imgs/intermedio.PNG)
 Final:
-(imagem)
+![final](imgs/final.PNG)
 
 ### Visualização do estado do jogo
 
