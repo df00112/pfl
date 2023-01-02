@@ -10,8 +10,9 @@
 initiate_game(Rows, Cols, Player1Type, Player2Type):-
     append([Rows],[Cols], Size),
     initial_state(Size, GameState),
-    write('preparing to enter the loop'), nl,
+    % write('preparing to enter the loop'), nl,
     loop(GameState, Player1Type, Player2Type).
+
 
     /*
     * initial_state\2
@@ -25,6 +26,7 @@ initial_state(Size, (Board, 1, [0,0,'b'])):-
     nth0(1, Size, Cols),
     create_board(Rows, Cols, Board).
 
+
     /*
     * display_game\1
     * display_game(+GameState)
@@ -33,6 +35,7 @@ initial_state(Size, (Board, 1, [0,0,'b'])):-
     */
 display_game(GameState):-
     view_board(GameState).
+
 
     /*
     * loop\3
@@ -50,6 +53,7 @@ loop(GameState, CurrentPlayer, NextPlayer):-
     clear, nl,
     get_player_char(GameState, Char),
     display_game(GameState),
+    sleep(3),
     choose_move(GameState, Char, CurrentPlayer, Move),
     move(GameState, Move, NewGameState),
     loop(NewGameState, NextPlayer, CurrentPlayer), !.
@@ -66,7 +70,7 @@ loop(GameState, CurrentPlayer, NextPlayer):-
     */
 choose_move((Board, TurnNumber, LastMove), Char, 0, Move):-
     valid_moves((Board, TurnNumber, LastMove), 0, ListOfMoves),
-    print('Valid moves: '), print(ListOfMoves), nl,
+    % print('Valid moves: '), print(ListOfMoves), nl,
     length(Board, Rows),
     view_valid_moves(ListOfMoves, Rows, 1),
     write('Choose a move: '),
@@ -86,6 +90,7 @@ choose_move((Board, TurnNumber, LastMove), Char, 2, Move):-
     valid_moves((Board, TurnNumber, LastMove), 2, ListOfMoves),
     make_greedy_move((Board, TurnNumber, LastMove), ListOfMoves, Char, Move).
 
+
     /*
     * valid_moves\3
     * valid_moves(+GameState, +Player, -ListOfMoves)
@@ -94,7 +99,6 @@ choose_move((Board, TurnNumber, LastMove), Char, 2, Move):-
     *        Player - jogador (não necessário)
     *        ListOfMoves - lista de jogadas válidas
     */
-% valid_moves((Board, TurnNumber, LastMove), Player, ListOfMoves)
 valid_moves((Board, 1, _), _, ListOfMoves):-
     allEmptyCells(Board, ListOfMoves).
 
@@ -104,6 +108,7 @@ valid_moves((Board, TurnNumber, [X,Y,_]), _, ListOfMoves):-
     check_neighbours(Board, Neighbours, EmptyNeighbours),
     get_valid_moves(Board, EmptyNeighbours, ReversedListOfMoves),
     reverse(ReversedListOfMoves, ListOfMoves).
+
 
     /*
     * get_player_char\2
@@ -131,6 +136,7 @@ make_random_move(ListOfMoves, Char, Move):-
     nth0(Index, ListOfMoves, (X,Y)),
     Move = [X, Y, Char].
 
+
     /*
     * make_greedy_move\4
     * make_greedy_move(+GameState, +ListOfMoves, +Char, -Move)
@@ -145,6 +151,7 @@ make_greedy_move((Board, TurnNumber, LastMove), ListOfMoves, Char, Move):-
     random(0, Length, Index),
     nth0(Index, ListOfMoves, (X,Y)),
     Move = [X, Y, Char].    
+
 
     /*
     * move\3
@@ -173,6 +180,7 @@ value((Board, _, _), Player, Value):-
     nth0(0, Board, FirstRow),
     length(FirstRow, Cols),
     check_points(Board, Rows, Cols, Player, Value).
+
 
     /*
     * check_points\5

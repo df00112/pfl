@@ -111,6 +111,7 @@ flatten(NonList, Tl, [NonList|Tl]).
 
 % assuming that the board is a list of lists of size N x M, N>1, M>1
 
+
     /*
     * get_neighbours\4
     * get_neighbours(+Board, +Row, +Column, -Neighbours)
@@ -223,10 +224,11 @@ get_neighbours(NoRows, NoCols, Row, Column, Neighbours) :-
     Neighbours = [  (Row1, Column1), (Row1, Column), 
                     (Row, Column1)], !.
 
+
     /*
     * split_sequence\3
     * split_sequence(+Lista, -ListaDividida)
-    * Brief: Função que ...
+    * Brief: Função que separa uma lista em listas de elementos iguais
     * Input: Lista - Lista a ser dividida
     *        ListaDividida - Lista de listas composta por sequências de elementos iguais
     */
@@ -241,6 +243,7 @@ split_sequence([H|T], H, L, L1, T1) :-
 split_sequence([H|T], H1, L, L1, [L|T1]) :-
     H \= H1,
     split_sequence(T, H, [H], L1, T1).
+
 
     /*
     * count\3

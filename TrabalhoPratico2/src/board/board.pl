@@ -12,6 +12,7 @@ create_board(Size, LineSize, [Line|Board]):-
     Size1 is Size - 1,
     create_board(Size1, LineSize, Board).
 
+
     /*
     * create_line\2
     * create_line(+Size, -Line)
@@ -23,6 +24,7 @@ create_line(0, []):- !.
 create_line(Size, ['-'|Line]):-
     Size1 is Size - 1,
     create_line(Size1, Line).
+
 
     /*
     * get_cell\4
@@ -36,6 +38,7 @@ create_line(Size, ['-'|Line]):-
 get_cell(Board, Line, Column, Cell):-
     nth0(Line, Board, LineList),
     nth0(Column, LineList, Cell).
+
 
     /*
     * change_cell\5
@@ -52,6 +55,7 @@ change_cell(Board, X, Y, NewCell, NewBoard):-
     replace(NewCell, Y, Row, NewRow),
     replace(NewRow, X, Board, NewBoard).
 
+
     /*
     * allEmptyCells\2
     * allEmptyCells(+Board, -EmptyCells)
@@ -61,6 +65,7 @@ change_cell(Board, X, Y, NewCell, NewBoard):-
     */
 allEmptyCells(Board, EmptyCells):-
     findall((X, Y), (get_cell(Board, X, Y, '-')), EmptyCells).
+
 
     /*
     * game_over\2
@@ -100,16 +105,3 @@ compare_score(P1Value, P2Value, 2):-
 
 compare_score(P1Value, P2Value, 3):-
     P1Value =:= P2Value, !.
-
-test_game_over:-
-    value(([['w','w','w','w'],['-','-','-','-'],['-','-','-','-'],['-','-','-','-']],1,[1,1,'w']), 'w', P1Value),
-    print(P1Value), nl,
-    value(([['w','w','w','w'],['-','-','-','-'],['-','-','-','-'],['-','-','-','-']],1,[1,1,'w']), 'b', P2Value),
-    print(P2Value), nl,
-    game_over(([['w','w','w','w'],
-                ['b','b','w','b'],
-                ['b','w','b','b'],
-                ['b','b','w','w']],1,[1,1,'w']), Winner),
-    print(Winner), nl,
-    view_winner(Winner).
-    

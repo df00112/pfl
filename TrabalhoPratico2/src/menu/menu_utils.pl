@@ -6,6 +6,7 @@
 menu_text(Text):-
     format('*~t~p~t*~75|~n', [Text]).
 
+
     /*
     * menu_empty_line\0
     * Brief: mostra uma linha vazia no menu
@@ -13,12 +14,14 @@ menu_text(Text):-
 menu_empty_line:-
     format('*~t*~75|~n',[]).
 
+
     /*
     * menu_filled_line\0
     * Brief: mostra uma linha cheia no menu
     */
 menu_filled_line:-
     format('~`*t~75|~n',[]).
+
 
     /*
     * menu_option\2
@@ -29,6 +32,7 @@ menu_filled_line:-
     */
 menu_option(Num, Text):-
     format('*~t~t~p ~p~t~t*~75|~n', [Num, Text]).
+
 
     /*
     * menu_header\0
@@ -41,6 +45,7 @@ menu_header:-
     menu_empty_line, 
     menu_filled_line.
 
+
     /*
     * turn_p1_header\0
     * Brief: mostra o cabecalho do turno do jogador 1
@@ -52,6 +57,7 @@ turn_p1_header:-
     menu_empty_line, 
     menu_filled_line.
 
+
     /*
     * turn_p2_header\0
     * Brief: mostra o cabecalho do turno do jogador 2
@@ -62,6 +68,7 @@ turn_p2_header:-
     menu_text('Player 2\'s Turn'),
     menu_empty_line, 
     menu_filled_line.
+
 
     /*
     * show_winner\1

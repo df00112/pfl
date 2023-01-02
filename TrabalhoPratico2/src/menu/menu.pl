@@ -8,6 +8,7 @@ main_menu:-
     read_until_between(0,2,Option),
     main_menu_option(Option).
 
+
     /*
     * main_menu_option\1
     * main_menu_option(1)
@@ -16,15 +17,18 @@ main_menu:-
 main_menu_option(1):-
     size_menu.
 
+
     /*
     * main_menu_option\1
     * main_menu_option(2)
     * Brief: Opção 2 escolhida no menu principal, vai para a secção de regras do jogo
     */
 main_menu_option(2):-
+    clear, nl,
     view_rules,
     read_until_match(0,Option),
     rules_option(Option).
+
 
     /*
     * main_menu_option\1	
@@ -32,9 +36,10 @@ main_menu_option(2):-
     * Brief: Opção 0 escolhida no menu principal, sai do jogo
     */
 main_menu_option(0):-
+    clear, nl,
     view_exit.
 
-%----------------------------------------------
+
     /*
     * rules_option\1
     * rules_option(0)
@@ -42,7 +47,6 @@ main_menu_option(0):-
     */
 rules_option(0):- main_menu.
 
-%----------------------------------------------
 
     /*
     * size_menu\0
@@ -58,7 +62,7 @@ size_menu:-
     read_until_between(4,12,Cols), nl,
     play_menu(Rows, Cols).
 
-%----------------------------------------------
+
     /*
     * play_menu\2
     * play_menu(Rows, Cols)
@@ -71,6 +75,7 @@ play_menu(Rows, Cols):-
     view_play_menu,
     read_until_between(0,3,Option),
     play_menu_option(Rows, Cols, Option).
+
 
     /* 
     * play_menu_option\3
@@ -93,7 +98,7 @@ play_menu_option(Rows, Cols, 2):-
 play_menu_option(Rows, Cols, 3):-
     difficulty_menu3(Rows, Cols, 3).
 
-%----------------------------------------------
+
     /*
     * difficulty_menu2\3
     * difficulty_menu2(Rows, Cols, 2)
@@ -103,11 +108,12 @@ play_menu_option(Rows, Cols, 3):-
     *        2 - opção escolhida no menu de modo de jogo
     */
 difficulty_menu2(Rows, Cols, 2):-
+    clear, nl,
     view_difficulty_menu,
     read_until_between(1,2,Difficulty1),
     initiate_game(Rows, Cols, 0, Difficulty1).
 
-%----------------------------------------------
+
     /*
     * difficulty_menu3\3
     * difficulty_menu3(Rows, Cols, 3)
@@ -117,6 +123,7 @@ difficulty_menu2(Rows, Cols, 2):-
     *        3 - opção escolhida no menu de modo de jogo
     */
 difficulty_menu3(Rows, Cols, 3):-
+    clear, nl,
     view_difficulty_menu,
     write('PC1\' difficulty: '), nl,
     read_until_between(1,2,Difficulty1),

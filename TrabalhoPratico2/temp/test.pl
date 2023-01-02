@@ -130,3 +130,15 @@ test_show_options:-
     translate_coords([(0,0),(1,0),(0,1),(5,5)],List),
     print(List),nl,
     view_valid_moves(List).
+
+test_game_over:-
+    value(([['w','w','w','w'],['-','-','-','-'],['-','-','-','-'],['-','-','-','-']],1,[1,1,'w']), 'w', P1Value),
+    print(P1Value), nl,
+    value(([['w','w','w','w'],['-','-','-','-'],['-','-','-','-'],['-','-','-','-']],1,[1,1,'w']), 'b', P2Value),
+    print(P2Value), nl,
+    game_over(([['w','w','w','w'],
+                ['b','b','w','b'],
+                ['b','w','b','b'],
+                ['b','b','w','w']],1,[1,1,'w']), Winner),
+    print(Winner), nl,
+    view_winner(Winner).

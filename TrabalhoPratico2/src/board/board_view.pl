@@ -18,6 +18,7 @@ view_board((Board, TurnNumber, _)):-
     menu_empty_line,
     menu_filled_line.
 
+
     /*
     * view_lines\2
     * view_lines(+Board, +N)
@@ -30,6 +31,7 @@ view_lines([X|Xs], N):-
     view_line(X, N),
     Ns is N - 1,
     view_lines(Xs, Ns).
+
 
     /*
     * view_line\2

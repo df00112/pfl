@@ -62,6 +62,7 @@ view_rules:-
     menu_empty_line,
     menu_filled_line.
 
+
     /*
     * view_play_menu\0
     * Brief: mostra o menu de escolha do modo de jogo
@@ -79,6 +80,7 @@ view_play_menu:-
     menu_empty_line, 
     menu_filled_line.
 
+
     /*
     * view_difficulty_menu\0
     * Brief: mostra o menu de escolha da dificuldade do computador
@@ -94,6 +96,7 @@ view_difficulty_menu:-
     menu_empty_line, 
     menu_filled_line.
 
+
     /*
     * view_exit\0
     * Brief: mostra a mensagem de saida do jogo
@@ -104,6 +107,7 @@ view_exit:-
     menu_text('See you next time!'),
     menu_empty_line, 
     menu_filled_line.
+
 
     /*
     * view_size_menu\0

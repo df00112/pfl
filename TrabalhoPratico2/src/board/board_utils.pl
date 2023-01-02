@@ -11,6 +11,7 @@ letters_n(N, [Letter|Letters]):-
     N1 is N - 1,
     letters_n(N1, Letters).
 
+
     /*
     * invert\2
     * invert(+List, -InvertedList)
@@ -22,6 +23,7 @@ invert([],[]).
 invert([X|Xs],Ys):- 
     invert(Xs,Zs), 
     append(Zs,[X],Ys).
+
 
     /*
     * board_letter_line\1
@@ -36,6 +38,7 @@ board_letter_line(Count):-
     print_letters(InvertedLetters), 
     format('~t*~75|~n',[]).
 
+
     /*
     * print_letters\1
     * print_letters(+Letters)
@@ -48,6 +51,7 @@ print_letters([Letter|Letters]):-
     format(' ~t~p~2|', [Char]),
     print_letters(Letters).
 
+
     /*
     * board_cell_line\2
     * board_cell_line(+Number, +Cells)
@@ -59,6 +63,7 @@ board_cell_line(Number, Cells):-
     format('*~t~d ~5|', [Number]),
     print_line(Cells),
     format(' ~t*~75|',[]).
+
 
     /*
     * print_line\1

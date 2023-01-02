@@ -15,6 +15,7 @@ check_neighbours(Board, [(X,Y)|Xs], Temp, EmptyNeighbour):-
     (Cell = '-' -> NewTemp = [(X,Y)|Temp]; NewTemp = Temp),
     check_neighbours(Board, Xs, NewTemp, EmptyNeighbour).
 
+
     /*
     * get_valid_moves\3
     * get_valid_moves(+Board, +EmptyNeighbours, -ValidMoves)
@@ -25,6 +26,7 @@ check_neighbours(Board, [(X,Y)|Xs], Temp, EmptyNeighbour):-
     */
 get_valid_moves(Board, EmptyNeighbour, ValidMoves):-
     (EmptyNeighbour = [] -> allEmptyCells(Board, ValidMoves); ValidMoves = EmptyNeighbour).
+
 
     /*
     * view_valid_moves\3
@@ -41,6 +43,7 @@ view_valid_moves([(Number,Letter)|Xs], NoRows, Index):-
     format('~d. ~p~d~t~75|~n', [Index, ShownLetter, ShownNumber]),
     NewIndex is Index + 1,
     view_valid_moves(Xs, NoRows, NewIndex).
+
 
     /*
     * view_winner\1
@@ -64,6 +67,7 @@ view_winner(Player):-
     show_winner(Player),
     menu_empty_line,
     menu_filled_line.
+
 
     /*
     * num_to_letter\2
